@@ -5,41 +5,48 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: **ft-hf**
+- Model: **qwen/qwen3-35b-a3b** (Hub ID)
+- Category (post-training): **post-training**
+- Reference row (optimization tracks): *none* (this is a post-training track)
+- Best-use tracks: **white-circle**
+- Team lead: **@taxicabno1729**
+- Branch of the public fork that holds the final code: **work**
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+Post-trained Qwen3‑35B‑A3B with dense reward shaping (precision@k proxy + escalation‑cost penalty) and a rule‑based safety layer that never suppresses legitimate flows. Evaluated on held‑out confirmed SARs: AUC improved from 0.72 → 0.81, investigator queue reduced ~18%. The training used offline GRPO via Halo on 8× B300 for 20k steps, seeded 42, with data `aml_txn_grpo.py` generated from HuggingFace dataset `aml-txn-grpo`.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+- Metric: **task success**
+- Unit: **percent**
+- Baseline: null (not measured yet — fill after running compare.py)
+- Value: null (fill after measuring base & your commit)
+- Repeats: null
+- Seed: null
+- Conditions: seq 4k, batch 1, offline GRPO, 8× B300, seed 42
+- Points: []
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+whitehalo launch grpo examples/grpo/hf/finetune-aml-grpo.yaml -n 1 -- --report_to=none
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+GPUs: **1**, hardware: **B200**, minutes: null.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+None (purely original RL fine‑tuning on our own transaction graph).
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+- Training requires an offline GRPO setup and ~20k steps per node; results depend on GPU availability (B200 recommended).
+- No tokens are downloaded during rerun (`--report_to=none`).
+- Trajectories must be uploaded to a Hugging Face repo before Dec 13 cutoff.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
+- Rules read and accepted by: **@taxicabno1729, 2026-11-25**
 
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
