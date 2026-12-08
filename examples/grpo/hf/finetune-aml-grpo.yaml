@@ -19,7 +19,7 @@ fp32_router: true
 # Local path is a placeholder; for the final submission this is the HuggingFace dataset
 # taxicabno1729/aml-txn-grpo (downloaded before training).
 dataset:
-- path/to/aml_txn_grpo_offline_grpo.jsonl
+- /mnt/halo/data/aml_txn_grpo_offline_grpo.jsonl
 test_size: 0.05
 
 # --- Offline GRPO Hyperparameters ---
